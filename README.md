@@ -1,3 +1,11 @@
-Snow Detection Heatmap is a computer vision pipeline that analyzes street/traffic video to quantify winter storm conditions over time during our blizzard. It processes each frame to estimate snowfall intensity and visibility, tracks motion/traffic activity, and aggregates signals into a time-based “heatmap” showing when conditions worsen or improve. The output can be used for quick situational awareness (e.g., when roads become unsafe, when traffic drops, and when conditions recover), and can optionally render an on-video HUD plus export summary charts for later review.
+# Snow Detection Heatmap
+
+**New: [Snow Observatory](observations/README.md)** is an offline review of the saved log, not a live weather forecast. It charts actual timestamps and exposes missing intervals and readings outside the current detector’s expected range.
+
+[![Timeline graphic showing the archived log's coverage and largest gap](observations/coverage.svg)](observations/README.md)
+
+## Original camera prototype
+
+Snow Detection Heatmap is a computer vision pipeline that analyzes street/traffic video to quantify winter storm conditions over time during our blizzard. It processes each frame to estimate snowfall intensity and visibility, tracks motion/traffic activity, and aggregates signals into a time-based “heatmap” showing when conditions worsen or improve. Its webcam entry point draws an experimental HUD. The included log does not verify weather conditions or support decisions about road safety.
 
 Tech stack: Python, OpenCV (video I/O + frame processing + overlays), NumPy (array math/metrics), Matplotlib (heatmap/plots), Pandas (time aggregation/logs), FFmpeg via OpenCV codec support (MP4 export).
