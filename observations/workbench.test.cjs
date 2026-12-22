@@ -68,3 +68,40 @@ test('startup, interval focus, stepping, ledger, import refusal, and restore', a
   assert.equal(n['archive-name'].textContent, 'Bundled archive');
   assert.equal(n['row-count'].textContent, '91');
 });
+
+const tickLabels = (n) => n.chart.children
+  .filter(x => x.attributes.class === 'ticks time-tick').map(x => x.textContent);
+
+test('elapsed chart ticks identify dates and stay distinct at day and second scales', async () => {
+  const n = makeEnv();
+  assert.deepEqual(tickLabels(n), ['+0s', '+2h 23m 25s', '+4h 46m 51s']);
+  assert.match(n['chart-summary'].textContent,
+    /Elapsed from 2026-02-22 20:40:09 UTC to 2026-02-23 01:27:00 UTC/);
+
+  const [header, first] = file('../logs/blizzard_metrics.csv').split(/\r?\n/);
+  const [epoch, ...data] = first.split(',');
+  async function readWithOffsets(offsets) {
+    const csv = [header, ...offsets.map(seconds => [Number(epoch)+seconds, ...data].join(','))].join('\n');
+    const target = { files: [{ size: csv.length, name: 'local.csv', text: async () => csv }] };
+    await n['load-csv'].events.change({ target });
+    assert.match(n.notice.textContent, /No data left this browser/);
+  }
+  await readWithOffsets([0, 172800]);
+  assert.deepEqual(tickLabels(n), ['+0s', '+1d', '+2d']);
+  assert.match(n['chart-summary'].textContent,
+    /Elapsed from 2026-02-22 20:40:09 UTC to 2026-02-24 20:40:09 UTC/);
+  assert.equal(n.chart.children.filter(x => x.attributes.class === 'gap-fill').length, 1);
+  const path = n.chart.children.find(x => x.attributes.class === 'snow' && x.attributes.d);
+  assert.equal(path.attributes.d.match(/M/g).length, 2);
+  n.zoom.events.click();
+  assert.deepEqual(tickLabels(n), ['+0s', '+2m 30s', '+5m']);
+  assert.match(n['chart-summary'].textContent, /Elapsed from 2026-02-24 20:35:09 UTC to 2026-02-24 20:40:09 UTC/);
+
+  await readWithOffsets([0, 6]);
+  assert.deepEqual(tickLabels(n), ['+0s', '+3s', '+6s']);
+  await readWithOffsets([0, 1]);
+  assert.deepEqual(tickLabels(n), ['+0s', '+1s']);
+  await readWithOffsets([0]);
+  assert.deepEqual(tickLabels(n), ['+0s']);
+  assert.match(n['chart-summary'].textContent, /Single timestamp: 2026-02-22 20:40:09 UTC/);
+});

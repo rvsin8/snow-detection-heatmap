@@ -15,9 +15,9 @@ Use Node 18+ to build, then open the generated file in a browser. Nothing is hos
 ```sh
 node observations/build.mjs
 # Open observations/dist/index.html in a browser.
-node --test observations/model.test.cjs
+node --test observations/*.test.cjs
 ```
 
-The workbench displays real elapsed timestamps rather than evenly spaced record indexes, shades intervals greater than 90 seconds, and draws no connecting line across them. You can zoom around a selected observation, inspect its recorded values and preceding interval, filter audit flags, or open your own matching CSV locally. The 90-second rule is a review convention, not proof of an outage. The original logger's one-per-minute intent motivates it; the origin of this exact log remains unknown.
+The workbench labels chart ticks by elapsed time from the visible UTC start and gives the exact visible UTC endpoints. A one-row log lists only its one timestamp. The chart uses real time rather than evenly spaced record indexes, shades intervals greater than 90 seconds, and draws no connecting line across them. You can zoom around a selected observation, inspect its recorded values and preceding interval, filter audit flags, or open your own matching CSV locally. The 90-second rule is a review convention, not proof of an outage. The original logger's one-per-minute intent motivates it; the origin of this exact log remains unknown.
 
 The small offline frontend is original browser JavaScript and CSS, separate from the Python camera pipeline. Runtime dependencies: none. It does not alter video, logs, or detector logic. It accepts the simple six-field exporter format only, refuses invalid or out-of-order timestamps, and leaves invalid-range but numeric observations visible for review.

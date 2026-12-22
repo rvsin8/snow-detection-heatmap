@@ -82,13 +82,25 @@
     set('assessment', notes.join(' '));
   }
 
+  function elapsedTick(seconds) {
+    if (seconds === 0) return '+0s';
+    const parts = [];
+    for (const [unit, size] of [['d', 86400], ['h', 3600], ['m', 60], ['s', 1]]) {
+      const amount = Math.floor(seconds / size);
+      if (amount) parts.push(`${amount}${unit}`);
+      seconds %= size;
+    }
+    return '+' + parts.join(' ');
+  }
+
   function drawChart() {
     const W = 800, H = 300, L = 52, R = 20, T = 18, B = 44;
     const rows = state.rows;
     const current = rows[state.selected];
     const first = rows[0].epoch, last = rows.at(-1).epoch;
     const low = state.focused ? Math.max(first, current.epoch - 300) : first;
-    const high = Math.max(low + 1, state.focused ? Math.min(last, current.epoch + 300) : last);
+    const end = state.focused ? Math.min(last, current.epoch + 300) : last;
+    const high = Math.max(low + 1, end); // Layout padding only for a single observation.
     const inView = (r) => r.epoch >= low && r.epoch <= high;
     const selectedRows = rows.filter(inView);
     const values = selectedRows.flatMap((row) => [row.intensity, row.visibility]);
@@ -118,8 +130,9 @@
       append('line', { x1: L, y1: at, x2: W - R, y2: at, class: value === 100 ? 'limit' : 'grid' });
       append('text', { x: L - 8, y: at + 4, 'text-anchor': 'end', class: 'ticks' }, new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(value));
     }
-    for (const [i, at] of [low, (low+high) / 2, high].entries()) {
-      append('text', { x: x(at), y: H-16, 'text-anchor': ['start', 'middle', 'end'][i], class: 'ticks' }, new Date(at*1000).toISOString().slice(11,16));
+    const tickTimes = [...new Set([low, low + Math.floor((end - low) / 2), end])];
+    for (const at of tickTimes) {
+      append('text', { x: x(at), y: H-16, 'text-anchor': at === low ? 'start' : at === end ? 'end' : 'middle', class: 'ticks time-tick' }, elapsedTick(at - low));
     }
     append('line', { x1: x(current.epoch), y1: T, x2: x(current.epoch), y2: H-B, class: 'cursor' });
     for (const [series, cls] of Object.entries(palette)) {
@@ -145,7 +158,9 @@
     chart.append(hit);
     byId('zoom').setAttribute('aria-pressed', String(state.focused));
     set('zoom', state.focused ? 'Show full session' : 'Focus on selection');
-    set('chart-summary', `${selectedRows.length} rows shown on an elapsed-time axis. Dashed line: expected intensity limit (100).`);
+    const range = low === end ? `Single timestamp: ${stamp(low)}.` :
+      `Elapsed from ${stamp(low)} to ${stamp(end)}.`;
+    set('chart-summary', `${selectedRows.length} rows shown. ${range} Dashed line: expected intensity limit (100).`);
   }
 
   function drawLedger() {
