@@ -2,6 +2,8 @@
 
 **New pilot: [Snowfield Operations](product/README.md)** — an offline camera-evidence review desk for snow-removal contractors and property managers. Import recorded reports, inspect gaps, verify source video bytes, add timestamped review notes, and export an incident packet. The motion signal is not a validated snow classifier; the pilot needs independent validation and customer testing before operational use.
 
+**Trained ML pilot:** [real-video model and reproducibility audit](snowlab/ml/README.md). Five licensed training clips, two separate evaluation clips; both the original detector and the trained pilot score 50% balanced accuracy when abstention counts as error. The pilot withholds the moving-camera rain footage rather than labeling it snow. No validated improvement or operational deployment. The product desk does not use or present this pilot as a production model.
+
 **Research review — Snowfield:** [offline benchmark and evidence replay](snowlab/README.md) · [recorded diagnostic results](benchmarks/README.md). The frozen candidate did not improve snow classification on the three labeled evaluation clips; vehicle tracking improved some event matches but remains unvalidated as a vehicle classifier. The live webcam detector remains unchanged.
 
 **New: [Snow Observatory](observations/README.md)** is an offline review of the saved log, not a live weather forecast. It charts actual timestamps and exposes missing intervals and readings outside the current detector’s expected range.

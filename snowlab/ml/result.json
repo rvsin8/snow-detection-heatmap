@@ -1,0 +1,203 @@
+{
+  "model_sha256_before_eval": "7949a9a36f8ab39a3424dd107b3a5f5ddc636929b478950c32f3363acaac43f5",
+  "manifest_sha256": "25c19a49c6e922f0e258d7f3ba8e79f7a1af8c75ec1f201f1e129ef11929b1bf",
+  "protocol_sha256": "592778af1963eca444918e120a75351b182d44eaf6bf679b2321c872cf286c05",
+  "opencv": "4.10.0",
+  "numpy": "2.2.4",
+  "training": [
+    {
+      "id": "berlin",
+      "group": "Beck",
+      "truth": "snow",
+      "frames": 268,
+      "fps": 25.0,
+      "duration_last_pts_s": 10.68,
+      "features": [
+        2.2834801389339523,
+        0.45843523656406715,
+        2.386785810816246,
+        3.486355190002462
+      ],
+      "pairs": 48,
+      "valid_pairs": 48,
+      "baseline_proxy_pct": 12.318280509094329,
+      "score": 0.5629680545681623,
+      "decision": null,
+      "baseline_decision": "snow"
+    },
+    {
+      "id": "ober",
+      "group": "Beck",
+      "truth": "snow",
+      "frames": 264,
+      "fps": 25.0,
+      "duration_last_pts_s": 10.52,
+      "features": [
+        2.5417113488148653,
+        0.31084913173331535,
+        2.6343338901309705,
+        3.280545651901294
+      ],
+      "pairs": 47,
+      "valid_pairs": 47,
+      "baseline_proxy_pct": 0.3987151336394619,
+      "score": 0.5543546212867341,
+      "decision": null,
+      "baseline_decision": "snow"
+    },
+    {
+      "id": "snow240",
+      "group": "Logan",
+      "truth": "snow",
+      "frames": 1295,
+      "fps": 240.0,
+      "duration_last_pts_s": 5.396,
+      "features": [
+        3.826752536420877,
+        0.6433148068120697,
+        3.8465952001056904,
+        4.875064786852864
+      ],
+      "pairs": 21,
+      "valid_pairs": 21,
+      "baseline_proxy_pct": 3.0052871874206555,
+      "score": 0.8457273434114179,
+      "decision": "snow",
+      "baseline_decision": "snow"
+    },
+    {
+      "id": "kenwood",
+      "group": "Stierch",
+      "truth": "no_snow",
+      "frames": 148,
+      "fps": 25.0,
+      "duration_last_pts_s": 5.88,
+      "features": [
+        1.4861711184214608,
+        0.38441169891033206,
+        1.618425183434337,
+        3.604516083211046
+      ],
+      "pairs": 24,
+      "valid_pairs": 24,
+      "baseline_proxy_pct": 13.048482890849916,
+      "score": 0.42018297971865814,
+      "decision": null,
+      "baseline_decision": "snow"
+    },
+    {
+      "id": "jalan",
+      "group": "Baeta",
+      "truth": "no_snow",
+      "frames": 708,
+      "fps": 25.0,
+      "duration_last_pts_s": 28.28,
+      "features": [
+        0.629534156943317,
+        0.06713930283762855,
+        0.6879252365787937,
+        2.050377408735925
+      ],
+      "pairs": 136,
+      "valid_pairs": 94,
+      "baseline_proxy_pct": 1.3699189802087874,
+      "score": 0.17542833894247595,
+      "decision": "no_snow",
+      "baseline_decision": "snow"
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "extra47136161",
+      "group": "AnRo0002",
+      "truth": "snow",
+      "frames": 337,
+      "fps": 23.976023976023978,
+      "duration_last_pts_s": 14.014000000000001,
+      "features": [
+        2.4753121583942392,
+        0.5870147621235372,
+        2.6318388788566276,
+        3.5704125909508093
+      ],
+      "pairs": 65,
+      "valid_pairs": 65,
+      "baseline_proxy_pct": 4.8391776502668655,
+      "score": 0.6352744371097172,
+      "decision": "snow",
+      "baseline_decision": "snow"
+    },
+    {
+      "id": "rainchain",
+      "group": "Nesnad",
+      "truth": "no_snow",
+      "frames": 360,
+      "fps": 29.97002997002997,
+      "duration_last_pts_s": 11.979000000000001,
+      "features": null,
+      "pairs": 54,
+      "valid_pairs": 4,
+      "baseline_proxy_pct": 7.658765897024875,
+      "score": null,
+      "decision": null,
+      "baseline_decision": "snow"
+    }
+  ],
+  "evaluation_model": {
+    "classes": {
+      "snow": {
+        "clips": 1,
+        "groups": 1,
+        "classified": 1,
+        "correct": 1
+      },
+      "no_snow": {
+        "clips": 1,
+        "groups": 1,
+        "classified": 0,
+        "correct": 0
+      }
+    },
+    "coverage": 0.5,
+    "balanced_accuracy_classified": null,
+    "balanced_accuracy_abstention_is_error": 0.5
+  },
+  "evaluation_baseline": {
+    "classes": {
+      "snow": {
+        "clips": 1,
+        "groups": 1,
+        "classified": 1,
+        "correct": 1
+      },
+      "no_snow": {
+        "clips": 1,
+        "groups": 1,
+        "classified": 1,
+        "correct": 0
+      }
+    },
+    "coverage": 1.0,
+    "balanced_accuracy_classified": 0.5,
+    "balanced_accuracy_abstention_is_error": 0.5
+  },
+  "training_model": {
+    "classes": {
+      "snow": {
+        "clips": 3,
+        "groups": 2,
+        "classified": 1,
+        "correct": 1
+      },
+      "no_snow": {
+        "clips": 2,
+        "groups": 2,
+        "classified": 1,
+        "correct": 1
+      }
+    },
+    "coverage": 0.4,
+    "balanced_accuracy_classified": 1.0,
+    "balanced_accuracy_abstention_is_error": 0.41666666666666663
+  }
+}
