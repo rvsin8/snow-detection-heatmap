@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "cameras": [
+    {
+      "id": "synthetic-demo",
+      "site_alias": "Demo property",
+      "camera_alias": "Recorded synthetic scene",
+      "kind": "file",
+      "path": "demo.avi",
+      "loop": true,
+      "fixed_camera": true,
+      "capture_fps": 5,
+      "max_edge": 640
+    }
+  ],
+  "stale_after_s": 2,
+  "connect_timeout_s": 8,
+  "frame_timeout_s": 5,
+  "reconnect_min_s": 0.5,
+  "reconnect_max_s": 8,
+  "max_incidents": 100,
+  "retention_s": 3600,
+  "retain_incident_previews": false,
+  "review_policy_path": "../product/ops-policy.json"
+}

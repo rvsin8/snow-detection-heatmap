@@ -1,0 +1,14 @@
+{
+  "sha256": {
+    "catalog.json": "efec44ce8a8b6fe14ba528799a696b7cae22542802825cd62acd9d05394baf79",
+    "catalog.py": "8be7f90eaf5208ec4dead046ee7a6e5c09782cee5ee41868a96143db956a282a",
+    "protocol.json": "56ff990c8646703cccf24e17d3e17bb76d7dad4968369de9b6c6642853a0c6cd",
+    "run.py": "3d1838c35f38b1623daed0e3059364eadaebce2ba649a3810660971830de5bad"
+  },
+  "frozen_before_first_fit_or_numeric_feature_extraction": true,
+  "upstream_commit": "a8947aec",
+  "preflight_amendment": {
+    "original_catalog_sha256": "d53c8a1f34958ea78a196f0266b2ebae1364b3b78c16bce38e634d86d3de51c1",
+    "reason": "Before numeric features or fitting: winterroad segment default mux timebase introduced 50 repeated timestamps although source PTS strictly increased. Re-export exact 6\u201316s segment with encoder timebase 1:1000. Labels, source, group, split, interval and model unchanged."
+  }
+}

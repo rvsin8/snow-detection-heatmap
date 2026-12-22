@@ -1,0 +1,199 @@
+{
+  "pass": true,
+  "counts": {
+    "train": {
+      "snow": {
+        "clips": 4,
+        "groups": 3
+      },
+      "no_snow": {
+        "clips": 5,
+        "groups": 4
+      }
+    },
+    "evaluation": {
+      "snow": {
+        "clips": 3,
+        "groups": 3
+      },
+      "no_snow": {
+        "clips": 7,
+        "groups": 5
+      }
+    }
+  },
+  "failures": [],
+  "decodes": {
+    "berlin": {
+      "duration_s": 10.724,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "25/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "27eca4b97aa112d2a9e296b555127545afa0f5d0f552d277d1fce17aa53062a4"
+    },
+    "ober": {
+      "duration_s": 10.564,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "25/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "e2466329301df10237ac0e621ec12d87a4cf41a17d41b6412e1d9249f6ad60fa"
+    },
+    "snow240": {
+      "duration_s": 5.4,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "240/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "c53dbf60bc022c39316892fa490bb071280438ce49630534b5f270a19e205d9d"
+    },
+    "kenwood": {
+      "duration_s": 5.924,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "25/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "3f3581090f744e8b0fcc62ca00b1c5fd59fed852b63280ef380df28988cfa4d0"
+    },
+    "jalan": {
+      "duration_s": 28.334,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "25/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "63a62b941934416b40f4017dc422c09a63546e233772cc19022a16d775b6a3b6"
+    },
+    "extra47136161": {
+      "duration_s": 14.23,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "24000/1001",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "b039d41dbe627545c899c0e6e09340b556fda9f70ce7a0f29a81ee7ed5852bdd"
+    },
+    "rainchain": {
+      "duration_s": 12.028,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "30000/1001",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "0856a5775dba304170ba296d6f5b33ef7f83893ffd11812ae6873550b6c76cb0"
+    },
+    "japanrain": {
+      "duration_s": 33.311,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "30000/1001",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "bafba2944c5ff97c40b70b5ede7b4053f1c558949e96ff4849f0d431115fe335"
+    },
+    "rivnerain": {
+      "duration_s": 30.282,
+      "width": 424,
+      "height": 240,
+      "frame_rate": "359/12",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "9767395e56e08edaae387435266d587ff27656d92a8cf4b3171d9c30be82e10a"
+    },
+    "fluffy": {
+      "duration_s": 30.492,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "24000/1001",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "ce1e5cb508017b1a6460f32861cd87864a8c7c444c3784296cabb41af56cf902"
+    },
+    "sapporo": {
+      "duration_s": 6.533,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "30/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "94d18c9fc1c446c2366fa52a5cc96cdd32b0c2b5715d39be5b8ac2d191c8d4ea"
+    },
+    "shenzhen": {
+      "duration_s": 10.353,
+      "width": 1920,
+      "height": 1080,
+      "frame_rate": "119/4",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "f997376f592a65250336a3a7b22d8c33bb8255cedd2027bde684cb5258dba907"
+    },
+    "tokyo": {
+      "duration_s": 10.432,
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "59/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "6b428045020da00146b447da81b53b4424d5241678c1d440adfb961bcdd778f9"
+    },
+    "snowbroll-road": {
+      "duration_s": 10.01,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "30000/1001",
+      "codec": "ffv1",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "9a4ae1375d4be7102606be27e511ef81124d60085973c1ed5544a3a6502a941f"
+    },
+    "shanghai": {
+      "duration_s": 34.635,
+      "width": 320,
+      "height": 240,
+      "frame_rate": "26733/892",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "90d3e3d85988aac2b9fe2fdb62ebf4c9417be1fc0f423f3d6108f9f7b6e4d2f6"
+    },
+    "gnangarra": {
+      "duration_s": 15.53,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "30000/1001",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "71549b1db1b7880816a480f067681d11108abe1c126ecf07a153104fb239db3b"
+    },
+    "nightcars2": {
+      "duration_s": 159.897,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "30/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "810b2d68d34392b06a24edd0c00586b37bb5c93240cc50946c2534b1ef7add7e"
+    },
+    "nightbridge": {
+      "duration_s": 40.545,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "30/1",
+      "codec": "vp9",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "004613ec90cd4d7dd35ea6470f38743015b044ccfa216d7c253f7b42d3c80a52"
+    },
+    "winterroad-segment": {
+      "duration_s": 10.027,
+      "width": 426,
+      "height": 240,
+      "frame_rate": "30000/1001",
+      "codec": "ffv1",
+      "codec_full_decode": "ffmpeg -xerror passed",
+      "sha256": "be13f30e6b27c0a6d6b9fe795b3e07093c23f3e01115df77bf43013fff17d2d8"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Snowfield Live Desk · local pilot</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="mast"><div><p class="eyebrow">FIELD OPERATIONS / LOCAL PILOT</p><h1>Snowfield<span class="brand-dot">.</span> Live Desk</h1></div><div class="mast-status"><span id="service-light" class="lamp"></span><span id="service">Connecting to local service</span><small>NO AUTOMATIC DISPATCH</small></div></header>
+<div class="shell">
+<aside class="rail" aria-label="Authorized camera sources"><p class="eyebrow">Source roster</p><h2>Cameras</h2><div id="cameras" class="camera-list"></div><p class="muted">Only explicitly configured sources are accessed. File sources are paced recorded footage, not live camera streams.</p><a href="/api/export" download="snowfield-live-review.json" class="button export-link">Export local review packet</a><p class="tiny">Unsigned local records. Export contains no camera URL, credentials or video bytes.</p></aside>
+<main>
+<section class="intro"><div><p class="eyebrow">01 / Source health + evidence</p><h2 id="title">Waiting for source</h2><p id="source-label">Configure authorized cameras in the local service.</p></div><div class="health-badge" id="health">UNKNOWN</div></section>
+<p class="warning">Image activity and observation gaps are review cues only. No certified snow detection, calibrated meteorological visibility, road-safety or service-completion claim.</p>
+<section class="health-grid" aria-label="Camera health">
+<div class="metric"><small>Last frame receipt</small><b id="last-seen">—</b><span id="age">No frame received</span></div>
+<div class="metric"><small>Current image activity</small><b id="proxy">—</b><span id="proxy-status">Unavailable</span></div>
+<div class="metric"><small>Visibility</small><b>Unknown</b><span>Surveyed landmark calibration not provided</span></div>
+<div class="metric"><small>Capture attempts / frames</small><b id="attempts">0 / 0</b><span id="source-message">Waiting</span></div>
+</section>
+<div class="desk">
+<div>
+<section class="panel preview-panel">
+<div class="panel-title"><div><p class="eyebrow">02 / Latest available evidence</p><h3>Camera preview</h3></div><span id="preview-badge" class="badge">NO FRAME</span></div>
+<div class="preview"><img id="preview" alt="Latest authorized camera preview" hidden><p id="preview-placeholder">Waiting for a decoded frame.</p></div>
+<p id="preview-meta" class="hash"></p>
+<label for="manual-note">Manual checkpoint of latest available frame</label><textarea id="manual-note" maxlength="2000" placeholder="Describe what needs human inspection. This is not a service attestation."></textarea>
+<button id="capture" class="primary" disabled>Capture current frame reference</button><p id="manual-status" class="tiny" aria-live="polite"></p>
+</section>
+<section class="panel"><p class="eyebrow">Record retention</p><h3>Bounded local memory</h3><p id="retention" class="muted">Waiting for local status.</p><p id="policy-label" class="tiny">No review policy loaded.</p><p class="tiny">Frame receipt UTC is measured by this service; actual camera capture UTC may be unknown. Matching hashes identify preview bytes, not measurement authenticity.</p></section>
+</div>
+<div>
+<section class="panel"><div class="panel-title"><div><p class="eyebrow">03 / Human review queue</p><h3>Review items <span id="review-count" class="badge">0</span></h3></div><select id="filter" aria-label="Filter review queue"><option value="pending">Needs inspection</option><option value="all">All retained</option><option value="evidence-gap">Evidence gaps</option><option value="visual-activity">Image activity</option><option value="manual-checkpoint">Manual</option></select></div><div class="queue" id="queue"></div><p class="muted" id="queue-empty">No retained review items. No alert does not mean clear weather.</p></section>
+<section id="review" class="panel review-panel" hidden><p class="eyebrow">04 / Explicit operator decision</p><h3 id="review-title">Review item</h3><p id="review-context" class="muted"></p><div class="incident-preview"><img id="incident-preview" alt="Retained incident preview" hidden><p id="incident-preview-label" class="tiny">No retained incident preview.</p></div><p id="review-digest" class="hash"></p>
+<label for="disposition">Disposition</label><select id="disposition"><option value="needs-inspection">Needs inspection</option><option value="non-weather-motion">Non-weather motion</option><option value="camera-or-data-issue">Camera or data issue</option><option value="reviewed-no-action">Reviewed — no action</option><option value="potential-weather-manual-check">Potential weather — manual verification needed</option></select>
+<label for="reviewer">Reviewer alias (optional)</label><input id="reviewer" maxlength="120"><label for="note">Review note</label><textarea id="note" maxlength="2000" placeholder="Record the observed limitation or follow-up needed."></textarea><button id="save" class="primary">Save operator decision</button><p id="review-status" class="tiny" aria-live="polite"></p><p class="tiny">A potential-weather manual check remains pending. This tool does not communicate with customers or dispatch staff.</p></section>
+</div></div>
+</main></div>
+</body></html>
