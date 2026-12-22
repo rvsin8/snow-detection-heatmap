@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "75954f2bf4dd1a52a1c9cd903a6c25a2677edbbb8e0a38a4d39afca06ae830b6",
+  "manifest_sha256": "ba7db08fdc5d8504964232be55a419c8f71fd85369616f2d3856269d4db02194",
+  "opencv_version": "4.10.0",
+  "threshold_pct": 0.025,
+  "excluded_ids": [
+    "london"
+  ],
+  "decoded_frames_verified": 4498,
+  "splits": {
+    "development": {
+      "unknown_labels": 2,
+      "baseline": {
+        "labeled": 2,
+        "classified": 2,
+        "abstained": 0,
+        "correct": 0,
+        "selective_accuracy": 0.0,
+        "correct_fraction_all_labeled": 0.0,
+        "coverage": 1.0
+      },
+      "candidate": {
+        "labeled": 2,
+        "classified": 1,
+        "abstained": 1,
+        "correct": 0,
+        "selective_accuracy": 0.0,
+        "correct_fraction_all_labeled": 0.0,
+        "coverage": 0.5
+      },
+      "paired": {
+        "both_correct": 0,
+        "baseline_only_correct": 0,
+        "candidate_only_correct": 0,
+        "neither_correct": 1,
+        "candidate_abstains": 1,
+        "baseline_abstains": 0
+      }
+    },
+    "evaluation": {
+      "unknown_labels": 0,
+      "baseline": {
+        "labeled": 3,
+        "classified": 3,
+        "abstained": 0,
+        "correct": 1,
+        "selective_accuracy": 0.3333333333333333,
+        "correct_fraction_all_labeled": 0.3333333333333333,
+        "coverage": 1.0
+      },
+      "candidate": {
+        "labeled": 3,
+        "classified": 3,
+        "abstained": 0,
+        "correct": 1,
+        "selective_accuracy": 0.3333333333333333,
+        "correct_fraction_all_labeled": 0.3333333333333333,
+        "coverage": 1.0
+      },
+      "paired": {
+        "both_correct": 1,
+        "baseline_only_correct": 0,
+        "candidate_only_correct": 0,
+        "neither_correct": 2,
+        "candidate_abstains": 0,
+        "baseline_abstains": 0
+      }
+    },
+    "synthetic": {
+      "unknown_labels": 0,
+      "baseline": {
+        "labeled": 0,
+        "classified": 0,
+        "abstained": 0,
+        "correct": 0,
+        "selective_accuracy": null,
+        "correct_fraction_all_labeled": null,
+        "coverage": null
+      },
+      "candidate": {
+        "labeled": 0,
+        "classified": 0,
+        "abstained": 0,
+        "correct": 0,
+        "selective_accuracy": null,
+        "correct_fraction_all_labeled": null,
+        "coverage": null
+      },
+      "paired": {
+        "both_correct": 0,
+        "baseline_only_correct": 0,
+        "candidate_only_correct": 0,
+        "neither_correct": 0,
+        "candidate_abstains": 0,
+        "baseline_abstains": 0
+      }
+    }
+  },
+  "clips": [
+    {
+      "clip": "himachal",
+      "split": "development",
+      "storm_id": "himachal-2019-01-05",
+      "condition": "snow",
+      "reference": true,
+      "baseline": {
+        "mean_snow_proxy_pct": 0.008049123796649916,
+        "valid_fraction": 1.0,
+        "frames": 458,
+        "prediction": false,
+        "correct": false
+      },
+      "candidate": {
+        "mean_snow_proxy_pct": null,
+        "valid_fraction": 0.0,
+        "frames": 458,
+        "prediction": null,
+        "correct": null
+      }
+    },
+    {
+      "clip": "rainkerala",
+      "split": "development",
+      "storm_id": "kerala-2017-09-17",
+      "condition": "rain",
+      "reference": false,
+      "baseline": {
+        "mean_snow_proxy_pct": 0.5907236011340913,
+        "valid_fraction": 1.0,
+        "frames": 240,
+        "prediction": true,
+        "correct": false
+      },
+      "candidate": {
+        "mean_snow_proxy_pct": 0.0467697169086058,
+        "valid_fraction": 1.0,
+        "frames": 240,
+        "prediction": true,
+        "correct": false
+      }
+    },
+    {
+      "clip": "verdi",
+      "split": "evaluation",
+      "storm_id": "nyc-2026-02-22",
+      "condition": "snow",
+      "reference": true,
+      "baseline": {
+        "mean_snow_proxy_pct": 1.1921364718761127,
+        "valid_fraction": 1.0,
+        "frames": 632,
+        "prediction": true,
+        "correct": true
+      },
+      "candidate": {
+        "mean_snow_proxy_pct": 0.19705670823040008,
+        "valid_fraction": 1.0,
+        "frames": 632,
+        "prediction": true,
+        "correct": true
+      }
+    },
+    {
+      "clip": "rainwaves",
+      "split": "evaluation",
+      "storm_id": "rainwaves-2023-03-31",
+      "condition": "rain",
+      "reference": false,
+      "baseline": {
+        "mean_snow_proxy_pct": 0.5209417308987677,
+        "valid_fraction": 1.0,
+        "frames": 173,
+        "prediction": true,
+        "correct": false
+      },
+      "candidate": {
+        "mean_snow_proxy_pct": 0.1269587554567169,
+        "valid_fraction": 1.0,
+        "frames": 173,
+        "prediction": true,
+        "correct": false
+      }
+    },
+    {
+      "clip": "nightcars",
+      "split": "evaluation",
+      "storm_id": "cologne-2024-01-03",
+      "condition": "clear",
+      "reference": false,
+      "baseline": {
+        "mean_snow_proxy_pct": 0.9517105813350216,
+        "valid_fraction": 1.0,
+        "frames": 372,
+        "prediction": true,
+        "correct": false
+      },
+      "candidate": {
+        "mean_snow_proxy_pct": 0.28427044689035097,
+        "valid_fraction": 0.7988505747126436,
+        "frames": 372,
+        "prediction": true,
+        "correct": false
+      }
+    },
+    {
+      "clip": "pangi",
+      "split": "development",
+      "storm_id": "pangi-2025-02-28",
+      "condition": "unknown",
+      "reference": null,
+      "baseline": {
+        "mean_snow_proxy_pct": 10.408312982927518,
+        "valid_fraction": 1.0,
+        "frames": 976,
+        "prediction": true,
+        "correct": null
+      },
+      "candidate": {
+        "mean_snow_proxy_pct": 0.2109024504843885,
+        "valid_fraction": 1.0,
+        "frames": 976,
+        "prediction": true,
+        "correct": null
+      }
+    },
+    {
+      "clip": "dallas",
+      "split": "development",
+      "storm_id": "dallas-2021-02-15",
+      "condition": "unknown",
+      "reference": null,
+      "baseline": {
+        "mean_snow_proxy_pct": 0.0,
+        "valid_fraction": 1.0,
+        "frames": 1005,
+        "prediction": false,
+        "correct": null
+      },
+      "candidate": {
+        "mean_snow_proxy_pct": 1.8057502625403863e-05,
+        "valid_fraction": 1.0,
+        "frames": 1005,
+        "prediction": false,
+        "correct": null
+      }
+    }
+  ],
+  "public_reproduction_manifest_sha256": "872b00889d2fe677c890240e6108ccf6b11a1601698d20b9ae64b2883ed86d5d",
+  "reported_frames": 3856,
+  "note": "All paired decoded frames from original local run verified; London clip excluded from public clip summaries because source license awaited review. Public subset may be reproduced with weather-manifest.json; its hash differs from original run manifest. No raw media or frame reports included."
+}

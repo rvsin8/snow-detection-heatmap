@@ -1,0 +1,150 @@
+{
+  "manifest_sha256": "cfdbeda272f9911201d6ec822bdd40436c54c064a1913eacb52b232508d8ee6d",
+  "tolerance_s": 0.75,
+  "notes": "Vehicle-only small fixture; same-source exploratory diagnostic, not snow scores. Annotations by one reviewer; motion candidates not classified vehicles.",
+  "results": {
+    "intel-mixed": {
+      "baseline": {
+        "frames": 647,
+        "reference_count": 2,
+        "predicted_count": 3,
+        "reference_events": [
+          {
+            "time_s": 16.25,
+            "direction": "up"
+          },
+          {
+            "time_s": 45.94,
+            "direction": "up"
+          }
+        ],
+        "predicted_events": [
+          {
+            "time_s": 17.25,
+            "direction": "unknown"
+          },
+          {
+            "time_s": 17.916666666666664,
+            "direction": "unknown"
+          },
+          {
+            "time_s": 46.166666666666664,
+            "direction": "unknown"
+          }
+        ],
+        "frozen_ordered_metrics": {
+          "count_error": 1,
+          "event_match": {
+            "matched": 1,
+            "extra": 2,
+            "missed": 1,
+            "mean_abs_time_error_s": 0.22666666666666657
+          },
+          "direction_match": {
+            "matched": 0,
+            "extra": 3,
+            "missed": 2,
+            "mean_abs_time_error_s": null
+          }
+        },
+        "direction_stratified_sensitivity": {
+          "matched": 0,
+          "extra": 3,
+          "missed": 2,
+          "mean_abs_time_error_s": null
+        }
+      },
+      "candidate": {
+        "frames": 647,
+        "reference_count": 2,
+        "predicted_count": 2,
+        "reference_events": [
+          {
+            "time_s": 16.25,
+            "direction": "up"
+          },
+          {
+            "time_s": 45.94,
+            "direction": "up"
+          }
+        ],
+        "predicted_events": [
+          {
+            "time_s": 3.9166666666666665,
+            "direction": "up",
+            "track_id": 1
+          },
+          {
+            "time_s": 46.5,
+            "direction": "up",
+            "track_id": 14
+          }
+        ],
+        "frozen_ordered_metrics": {
+          "count_error": 0,
+          "event_match": {
+            "matched": 1,
+            "extra": 1,
+            "missed": 1,
+            "mean_abs_time_error_s": 0.5600000000000023
+          },
+          "direction_match": {
+            "matched": 1,
+            "extra": 1,
+            "missed": 1,
+            "mean_abs_time_error_s": 0.5600000000000023
+          }
+        },
+        "direction_stratified_sensitivity": {
+          "matched": 1,
+          "extra": 1,
+          "missed": 1,
+          "mean_abs_time_error_s": 0.5600000000000023
+        }
+      },
+      "guarded": {
+        "frames": 647,
+        "reference_count": 2,
+        "predicted_count": 1,
+        "reference_events": [
+          {
+            "time_s": 16.25,
+            "direction": "up"
+          },
+          {
+            "time_s": 45.94,
+            "direction": "up"
+          }
+        ],
+        "predicted_events": [
+          {
+            "time_s": 3.9166666666666665,
+            "direction": "up",
+            "track_id": 1
+          }
+        ],
+        "frozen_ordered_metrics": {
+          "count_error": -1,
+          "event_match": {
+            "matched": 0,
+            "extra": 1,
+            "missed": 2,
+            "mean_abs_time_error_s": null
+          },
+          "direction_match": {
+            "matched": 0,
+            "extra": 1,
+            "missed": 2,
+            "mean_abs_time_error_s": null
+          }
+        },
+        "direction_stratified_sensitivity": {
+          "matched": 0,
+          "extra": 1,
+          "missed": 2,
+          "mean_abs_time_error_s": null
+        }
+      }
+    }
+  }
+}

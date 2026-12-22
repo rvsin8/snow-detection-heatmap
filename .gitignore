@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+snowlab/dist/
+benchmarks/*.webm
+benchmarks/*.mp4
+benchmarks/*.avi
+benchmarks/*-report.json
+benchmarks/*-replay.html

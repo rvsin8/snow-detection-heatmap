@@ -1,0 +1,189 @@
+{
+  "manifest_sha256": "884f4599e58ad278a04477d4411709c6e5c7495429e8310b23b8c22cc8da6b7f",
+  "tolerance_s": 0.75,
+  "notes": "Vehicle-only small fixture; same-source exploratory diagnostic, not snow scores. Annotations by one reviewer; motion candidates not classified vehicles.",
+  "results": {
+    "intel-car": {
+      "baseline": {
+        "frames": 377,
+        "reference_count": 4,
+        "predicted_count": 3,
+        "reference_events": [
+          {
+            "time_s": 6.1,
+            "direction": "up"
+          },
+          {
+            "time_s": 16.65,
+            "direction": "up"
+          },
+          {
+            "time_s": 16.7,
+            "direction": "down"
+          },
+          {
+            "time_s": 26.72,
+            "direction": "down"
+          }
+        ],
+        "predicted_events": [
+          {
+            "time_s": 7.920000000000001,
+            "direction": "unknown"
+          },
+          {
+            "time_s": 8.72,
+            "direction": "unknown"
+          },
+          {
+            "time_s": 16.64,
+            "direction": "unknown"
+          }
+        ],
+        "frozen_ordered_metrics": {
+          "count_error": -1,
+          "event_match": {
+            "matched": 1,
+            "extra": 2,
+            "missed": 3,
+            "mean_abs_time_error_s": 0.00999999999999801
+          },
+          "direction_match": {
+            "matched": 0,
+            "extra": 3,
+            "missed": 4,
+            "mean_abs_time_error_s": null
+          }
+        },
+        "direction_stratified_sensitivity": {
+          "matched": 0,
+          "extra": 3,
+          "missed": 4,
+          "mean_abs_time_error_s": null
+        }
+      },
+      "candidate": {
+        "frames": 377,
+        "reference_count": 4,
+        "predicted_count": 5,
+        "reference_events": [
+          {
+            "time_s": 6.1,
+            "direction": "up"
+          },
+          {
+            "time_s": 16.65,
+            "direction": "up"
+          },
+          {
+            "time_s": 16.7,
+            "direction": "down"
+          },
+          {
+            "time_s": 26.72,
+            "direction": "down"
+          }
+        ],
+        "predicted_events": [
+          {
+            "time_s": 7.44,
+            "direction": "up",
+            "track_id": 10
+          },
+          {
+            "time_s": 8.0,
+            "direction": "down",
+            "track_id": 10
+          },
+          {
+            "time_s": 16.48,
+            "direction": "down",
+            "track_id": 18
+          },
+          {
+            "time_s": 17.200000000000003,
+            "direction": "up",
+            "track_id": 17
+          },
+          {
+            "time_s": 26.560000000000002,
+            "direction": "down",
+            "track_id": 21
+          }
+        ],
+        "frozen_ordered_metrics": {
+          "count_error": 1,
+          "event_match": {
+            "matched": 3,
+            "extra": 2,
+            "missed": 1,
+            "mean_abs_time_error_s": 0.2766666666666661
+          },
+          "direction_match": {
+            "matched": 2,
+            "extra": 3,
+            "missed": 2,
+            "mean_abs_time_error_s": 0.18999999999999773
+          }
+        },
+        "direction_stratified_sensitivity": {
+          "matched": 3,
+          "extra": 2,
+          "missed": 1,
+          "mean_abs_time_error_s": 0.3099999999999999
+        }
+      },
+      "guarded": {
+        "frames": 377,
+        "reference_count": 4,
+        "predicted_count": 1,
+        "reference_events": [
+          {
+            "time_s": 6.1,
+            "direction": "up"
+          },
+          {
+            "time_s": 16.65,
+            "direction": "up"
+          },
+          {
+            "time_s": 16.7,
+            "direction": "down"
+          },
+          {
+            "time_s": 26.72,
+            "direction": "down"
+          }
+        ],
+        "predicted_events": [
+          {
+            "time_s": 8.0,
+            "direction": "down",
+            "track_id": 3
+          }
+        ],
+        "frozen_ordered_metrics": {
+          "count_error": -3,
+          "event_match": {
+            "matched": 0,
+            "extra": 1,
+            "missed": 4,
+            "mean_abs_time_error_s": null
+          },
+          "direction_match": {
+            "matched": 0,
+            "extra": 1,
+            "missed": 4,
+            "mean_abs_time_error_s": null
+          }
+        },
+        "direction_stratified_sensitivity": {
+          "matched": 0,
+          "extra": 1,
+          "missed": 4,
+          "mean_abs_time_error_s": null
+        }
+      }
+    }
+  }
+}

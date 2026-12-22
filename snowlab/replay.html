@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; img-src data:">
+<title>Snowfield / evidence replay</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#142527;background:#f1f4f2}
+*{box-sizing:border-box}body{margin:0}main{max-width:76rem;margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-block:2px solid #274b51;padding:1rem 0;margin-bottom:1.2rem}h1,h2{font-family:Georgia,serif;line-height:1;letter-spacing:-.035em}h1{font-size:clamp(2.5rem,7vw,5rem);margin:.3rem 0}h2{font-size:2rem;margin:.3rem 0}.kicker{font-family:monospace;letter-spacing:.05em;color:#33565b}.muted{color:#426064;font-size:.9rem}.controls{display:grid;grid-template-columns:1fr 1.6fr;gap:1rem;padding:1rem;border-block:1px solid #87a3a2}label{display:block;font-weight:650}select,input{font:inherit;display:block;width:100%;min-height:44px;margin:.25rem 0}.media{display:grid;grid-template-columns:1.65fr 1fr;gap:1rem;margin:1.2rem 0}.well{background:#0e262a;padding:1rem;color:#eff9f7;min-width:0}.well video{width:100%;display:block;max-height:480px;background:#31454a}.well label{font-size:.88rem}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.metric{background:white;border-top:3px solid #517c83;padding:.7rem;overflow-wrap:anywhere}.metric b{font-size:1.45rem;display:block;color:#204e55}.metric small{font-size:.8rem}svg{width:100%;display:block;background:#fff;border:1px solid #95adaa}.axis{stroke:#658389;stroke-width:1}.trace{fill:none;stroke:#356c7b;stroke-width:2;vector-effect:non-scaling-stroke}.cursor{stroke:#b85536;stroke-width:2}.hash{overflow-wrap:anywhere;font:12px monospace}.line{border-top:1px solid #91a7a6;padding:1rem 0}.notice{border-left:4px solid #b85536;padding:.65rem;background:#f6e6da}.video-wrap{position:relative}button{font:inherit;min-height:44px}input[type=range]{accent-color:#386e77}a{color:#264f66}:focus-visible{outline:3px solid #a6401a;outline-offset:3px}@media(max-width:680px){.media,.controls{grid-template-columns:1fr}.well{padding:.5rem}}
+</style>
+<main>
+<header><p class="kicker">FIELD RECORD / OFFLINE</p><h1>Snowfield.</h1><p>Revisit recorded detector outputs at their measured times. A pixel fraction is an image proxy, not snowfall rate; calibrated landmarks are reported as an interval rather than a fabricated visibility score.</p></header>
+<section class="controls"><label>Detector<select id="engine"></select></label><label>Recorded clip<select id="clip"></select></label></section>
+<p id="provenance" class="muted"></p>
+<section class="media">
+<div class="well"><label>Attach the matching original local video<input id="file" type="file" accept="video/*"></label><p id="file-status" aria-live="polite">No media attached. Review numerical evidence below.</p><div class="video-wrap"><video id="video" controls playsinline preload="metadata"></video></div></div>
+<div><p class="kicker">MEASURED FRAME</p><h2 id="timestamp">No record</h2><div class="metrics">
+<div class="metric"><small>Snow proxy (% pixels)</small><b id="snow">—</b><small id="snow-status"></small></div>
+<div class="metric"><small>Landmark interval</small><b id="visibility">—</b><small id="visibility-status"></small></div>
+<div class="metric"><small>Motion-candidate crossing at frame</small><b id="crossings">—</b><small id="track-count"></small></div>
+<div class="metric"><small>Frame validity</small><b id="valid">—</b><small id="shift"></small></div></div>
+<p class="hash" id="frame-hash"></p><p id="station-context" class="muted"></p></div></section>
+<section><h2>Trace through time</h2><p class="muted">Gaps and withheld observations are not interpolated; select a point with the time slider.</p><svg id="chart" role="img" aria-label="Measured snow-pixel proxy timeline" viewBox="0 0 600 150"><path class="axis" d="M25 8V130H592"/></svg>
+<label>Evidence position <output id="slider-time"></output><input id="time" type="range" min="0" max="1" value="0" step="0.001"></label></section>
+<section class="line"><h2>What can we conclude?</h2><p id="coverage"></p><p id="metrics"></p><p class="notice">No road-safety, physical snowfall-rate, or generalization claim follows from this replay. Only labeled evaluation groups may support held-out detector scores. Synthetic clips are engineering tests, not measured weather.</p><p class="hash" id="protocol"></p></section>
+</main>
+<script id="report" type="application/json">__REPORT__</script>
+<script>__LIBRARY__</script>
+<script>
+const root=JSON.parse(document.getElementById("report").textContent);
+const $=id=>document.getElementById(id);let clip,attached=false,mediaUrl=null,selectionToken=0;
+const engine=$("engine"),clipSelect=$("clip"),video=$("video"),slider=$("time");
+function option(value,label){const e=document.createElement("option");e.value=value;e.textContent=label;return e}
+for(const key of Object.keys(root.results))engine.append(option(key,key));
+function clips(){return root.results[engine.value].clips}
+function resetMedia(){selectionToken++;attached=false;video.pause();video.removeAttribute("src");video.load();if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=null;$("file").value="";$("file-status").textContent="No matching media attached. Evidence-only mode."}
+function renderChart(){
+ const rows=clip.rows,min=rows[0].time_s,max=rows.at(-1).time_s,space=Math.max(max-min,.001);
+ const maximum=rows.reduce((max,r)=>r.valid&&r.snow_proxy_pct!==null?Math.max(max,r.snow_proxy_pct):max,.01);
+ const chart=$("chart");
+ for(const e of chart.querySelectorAll(".trace,.cursor,.scale"))e.remove();
+ const NS="http://www.w3.org/2000/svg",x=t=>25+567*(t-min)/space,y=v=>130-120*v/maximum;
+ for(const segment of SnowReplay.segments(rows,clip.fps_metadata)){const p=document.createElementNS(NS,"path");p.setAttribute("class","trace");p.setAttribute("d",segment.map(([t,v],i)=>(i?"L":"M")+x(t)+" "+y(v)).join(" "));chart.append(p)}
+ const c=document.createElementNS(NS,"line");c.setAttribute("class","cursor");c.setAttribute("id","cursor");c.setAttribute("y1","8");c.setAttribute("y2","130");chart.append(c);
+ const scale=document.createElementNS(NS,"text");scale.setAttribute("class","scale");scale.setAttribute("x","30");scale.setAttribute("y","13");scale.setAttribute("font-size","10");scale.textContent=maximum.toFixed(3)+"% max";chart.append(scale);
+ chart.dataset.min=min;chart.dataset.span=space;
+}
+function display(t){
+ slider.value=t;$("slider-time").textContent=t.toFixed(3)+" s";
+ const r=SnowReplay.frameAt(clip.rows,t,clip.fps_metadata);
+ const x=25+567*(t-Number($("chart").dataset.min))/Number($("chart").dataset.span);
+ $("cursor").setAttribute("x1",x);$("cursor").setAttribute("x2",x);
+ $("timestamp").textContent=r?"Frame "+r.frame+" · "+r.time_s.toFixed(3)+" s":"No record at this time";
+ $("snow").textContent=r&&r.valid&&r.snow_proxy_pct!==null?r.snow_proxy_pct.toFixed(3)+"%":"Unavailable";
+ $("snow-status").textContent=r?.snow_status??"";
+ $("visibility").textContent=SnowReplay.intervalLabel(r);$("visibility-status").textContent=r?.visibility_status??"";
+ $("crossings").textContent=r?String(r.crossings.length):"—";$("track-count").textContent=r?.tracks? r.tracks.length+" motion tracks":"No persistent tracks reported";
+ $("valid").textContent=r?(r.valid?"Recorded":"Withheld"):"No record";$("shift").textContent=r?.shift_px?"Frame shift "+r.shift_px.map(x=>x.toFixed(2)).join(", ")+" px":"";
+ $("frame-hash").textContent=r?"Decoded BGR frame SHA-256: "+r.frame_sha256:"";
+ const context=(clip.context_weather??[]).reduce((best,o)=>!best||Math.abs(o.relative_s-t)<Math.abs(best.relative_s-t)?o:best,null);
+ $("station-context").textContent=context&&Math.abs(context.relative_s-t)<=300
+   ?"Context only (not co-located truth): "+context.station+" · "+context.time_utc+" · "+context.summary+" · "+context.source_url
+   :"No time-linked station observation supplied within ±5 min.";
+}
+function choose(){
+ resetMedia();clip=clips().find(c=>c.id===clipSelect.value);
+ $("provenance").textContent=clip.kind+" · "+clip.split+" · "+clip.condition+" · "+(clip.label_basis??"No condition label basis")+" · "+(clip.license??"Synthetic fixture")+(clip.author?" · "+clip.author:"");
+ slider.min=clip.rows[0].time_s;slider.max=Math.max(clip.rows.at(-1).time_s,clip.rows[0].time_s+.001);renderChart();display(Number(slider.min));
+ $("coverage").textContent=clip.frames+" measured frames; "+clip.scored_frames+" post-warmup valid ("+(100*clip.valid_frame_fraction).toFixed(1)+"%). Time policy: "+clip.timestamp_policy+".";
+ $("metrics").textContent=clip.crossing_metrics?"Count reference error: "+clip.crossing_metrics.count_error:"No crossing reference; count "+clip.crossing_count+" is not validated.";
+}
+function refresh(){const old=clipSelect.value;clipSelect.replaceChildren(...clips().map(c=>option(c.id,c.id+" ("+c.split+")")));if(clips().some(c=>c.id===old))clipSelect.value=old;choose()}
+engine.onchange=refresh;clipSelect.onchange=choose;slider.oninput=()=>{if(attached)video.currentTime=Number(slider.value);display(Number(slider.value))};video.ontimeupdate=()=>{if(attached)display(video.currentTime)};
+$("file").onchange=async()=>{const f=$("file").files[0];if(!f)return;const token=++selectionToken;
+ if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=null;attached=false;video.pause();video.removeAttribute("src");video.load();
+ $("file-status").textContent="Checking full-file SHA-256…";
+ try{const digest=await crypto.subtle.digest("SHA-256",await f.arrayBuffer());const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");if(token!==selectionToken)return;if(hash!==clip.media_sha256){$("file-status").textContent="File hash does not match this clip. Playback refused.";return}mediaUrl=URL.createObjectURL(f);video.src=mediaUrl;attached=true;$("file-status").textContent="Hash verified. Metrics follow the media time."}
+ catch(e){if(token===selectionToken)$("file-status").textContent="Digest unavailable. Evidence-only mode."}
+};
+video.onerror=()=>{if(attached)$("file-status").textContent="Hash matched but this browser cannot decode the file. Evidence slider still works."};
+$("protocol").textContent="Protocol SHA-256: "+root.protocol_sha256+" | Manifest SHA-256: "+root.manifest_sha256;
+refresh();
+</script>
+</html>

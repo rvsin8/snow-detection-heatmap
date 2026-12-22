@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "notes": "Secondary exploratory vehicle fixture, frozen before running either model on this clip. Do not pool weather metrics into the original eight-clip manifest. 4 annotated vehicle center crossings; independent review needed. Media not committed.",
+  "clips": [
+    {
+      "id": "intel-car",
+      "storm_id": "intel-overhead-car-fixture",
+      "split": "evaluation",
+      "path": "intel-car.mp4",
+      "sha256": "d31e0ebf194cc16e50eea784e7c3b0b1bb7976a4fb9b3fec26cb92a6704cca34",
+      "kind": "real",
+      "condition": "clear",
+      "source_url": "https://github.com/intel-iot-devkit/sample-videos/blob/57978890822836f2b4743852f04f62fc511757e4/car-detection.mp4",
+      "download_url": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/57978890822836f2b4743852f04f62fc511757e4/car-detection.mp4",
+      "author": "Intel IoT DevKit sample videos",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "fixed_camera": true,
+      "line_y_fraction": 0.6,
+      "label_basis": "Separate exploratory vehicle-only fixture; fixed overhead asphalt scene, no visible snowfall. Manually inspected whole clip at approximately 1-second intervals then exact frames at 0.08-second intervals around crossing. Ground truth: vehicle bounding-box center passes horizontal y=0.60 of image, direction in image coordinates; times approximate, one reviewer; no physical speed or visibility estimate.",
+      "truth": {
+        "crossings": [
+          {
+            "time_s": 6.1,
+            "direction": "up"
+          },
+          {
+            "time_s": 16.65,
+            "direction": "up"
+          },
+          {
+            "time_s": 16.7,
+            "direction": "down"
+          },
+          {
+            "time_s": 26.72,
+            "direction": "down"
+          }
+        ]
+      }
+    }
+  ]
+}

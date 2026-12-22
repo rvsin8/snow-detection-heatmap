@@ -1,5 +1,9 @@
 # Snow Detection Heatmap
 
+**Research review — Snowfield:** [offline benchmark and evidence replay](snowlab/README.md) · [recorded diagnostic results](benchmarks/README.md). The frozen candidate did not improve snow classification on the three labeled evaluation clips; vehicle tracking improved some event matches but remains unvalidated as a vehicle classifier. The live webcam detector remains unchanged.
+
+# Snow Detection Heatmap
+
 **New: [Snow Observatory](observations/README.md)** is an offline review of the saved log, not a live weather forecast. It charts actual timestamps and exposes missing intervals and readings outside the current detector’s expected range.
 
 [![Timeline graphic showing the archived log's coverage and largest gap](observations/coverage.svg)](observations/README.md)
