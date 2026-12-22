@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "policy_id": "snowfield-review-v1",
+  "activity_on_pct": 0.3,
+  "activity_off_pct": 0.1,
+  "activity_on_s": 2,
+  "activity_off_s": 3,
+  "coverage_gap_s": 1,
+  "maximum_adjacent_nominal_frames": 3,
+  "minimum_gap_detection_s": 0.25,
+  "scope": "Operator review queue for image-activity and observation coverage only. Not snow detection, physical snowfall-rate estimation, meteorological visibility, road safety, or automated dispatch."
+}

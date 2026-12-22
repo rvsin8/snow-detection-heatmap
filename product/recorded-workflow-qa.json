@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "note": "Product queue workflow on pre-existing recorded outputs, not a weather measurement accuracy test or model training. Original provisional-license London session excluded. QA operator aliases and notes are invented test values, not actual customers or service records.",
+  "policy_sha256": "a68e3101871e92ae603e2f40f9d05bb2625e39109c1d1777c07484a0f6f8b9cf",
+  "report_sources": [
+    {
+      "manifest_sha256": "ba7db08fdc5d8504964232be55a419c8f71fd85369616f2d3856269d4db02194",
+      "protocol_sha256": "75954f2bf4dd1a52a1c9cd903a6c25a2677edbbb8e0a38a4d39afca06ae830b6",
+      "report_bytes_sha256": "1ce0642fe68952b9bede2419396012a29d603146cdf0d90a154e9510b3d778f6",
+      "scope": "Screened subset of unsigned source report; omitted session IDs: london"
+    }
+  ],
+  "sessions": 7,
+  "frames": 3856,
+  "duplicate_reimports_skipped": 7,
+  "activity_review_items": 0,
+  "coverage_review_items": 2,
+  "calibrated_frames": 0,
+  "manual_checkpoint_roundtrip": "passed",
+  "items": [
+    {
+      "clip": "himachal",
+      "frames": 458,
+      "coverage_fraction": 0,
+      "calibrated_frames": 0,
+      "activity_review_items": 0,
+      "coverage_review_items": 1
+    },
+    {
+      "clip": "rainkerala",
+      "frames": 240,
+      "coverage_fraction": 0.9958793095554228,
+      "calibrated_frames": 0,
+      "activity_review_items": 0,
+      "coverage_review_items": 0
+    },
+    {
+      "clip": "verdi",
+      "frames": 632,
+      "coverage_fraction": 0.9984335195177197,
+      "calibrated_frames": 0,
+      "activity_review_items": 0,
+      "coverage_review_items": 0
+    },
+    {
+      "clip": "rainwaves",
+      "frames": 173,
+      "coverage_fraction": 0.9942438513867091,
+      "calibrated_frames": 0,
+      "activity_review_items": 0,
+      "coverage_review_items": 0
+    },
+    {
+      "clip": "nightcars",
+      "frames": 372,
+      "coverage_fraction": 0.7553710832491018,
+      "calibrated_frames": 0,
+      "activity_review_items": 0,
+      "coverage_review_items": 1
+    },
+    {
+      "clip": "pangi",
+      "frames": 976,
+      "coverage_fraction": 0.9989559460407895,
+      "calibrated_frames": 0,
+      "activity_review_items": 0,
+      "coverage_review_items": 0
+    },
+    {
+      "clip": "dallas",
+      "frames": 1005,
+      "coverage_fraction": 0.9990457265946683,
+      "calibrated_frames": 0,
+      "activity_review_items": 0,
+      "coverage_review_items": 0
+    }
+  ]
+}
