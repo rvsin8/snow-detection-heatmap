@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "benchmark": "Snow Detection Heatmap offline protocol",
+  "split_rule": "Storm/event/site group assigned before scoring; group cannot cross splits. Exact duplicate media hashes are refused.",
+  "conditions": [
+    "clear",
+    "rain",
+    "snow",
+    "light_snow",
+    "heavy_snow",
+    "unknown"
+  ],
+  "snow_measure": "Mean detected bright moving candidate pixel percentage; an image proxy, not snowfall rate.",
+  "snow_present_threshold_pct": 0.025,
+  "warmup_seconds": 1.0,
+  "crossing_match_tolerance_s": 0.75,
+  "visibility": "Only a landmark contrast interval in meters when surveyed distances, clear-reference contrast and calibration are supplied; not meteorological optical range.",
+  "evaluation_rule": "Development results descriptive. No held-out score unless real labeled evaluation events are present. No physical measurements unless corresponding reference labels exist.",
+  "selection": "No test tuning; baseline and candidate share the same clip, interval, timestamp policy and manifest.",
+  "minimum_valid_frame_fraction": 0.5,
+  "amendment": "Before any media run: require at least half of post-warmup frames valid for a clip-level classification; report coverage/abstention. Original protocol SHA256 2aa3781b9c9dfaf8d61ece82785f9528d36cc3142279f29fb1847518adcd2429. Added generic snow label for visible snowfall without calibrated severity; unknown stays unscored. No real media has been processed. Fixed longest processing edge at 640 pixels for both engines before any media run; no upsampling. Decoded frame digest computed before resize.",
+  "processing_max_edge": 640
+}

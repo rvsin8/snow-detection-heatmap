@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "features": [
+    "moving_compact_bright_fraction",
+    "moving_elongated_bright_fraction",
+    "temporal_bright_activity_fraction",
+    "motion_fraction"
+  ],
+  "mean": [
+    2.088763388915016,
+    0.3698769981771804,
+    2.1658763676481074,
+    3.478352174937928
+  ],
+  "scale": [
+    1.1868668739906267,
+    0.20754097800043467,
+    1.166510271593174,
+    1.0031738532459913
+  ],
+  "weights": [
+    0.387907524321719,
+    0.22979595858436652,
+    0.3863010767538676,
+    0.18473512018540666
+  ],
+  "intercept": 0.0168921520565555,
+  "iterations": 5,
+  "l2": 0.5,
+  "training_manifest_sha256": "25c19a49c6e922f0e258d7f3ba8e79f7a1af8c75ec1f201f1e129ef11929b1bf",
+  "protocol_sha256": "592778af1963eca444918e120a75351b182d44eaf6bf679b2321c872cf286c05",
+  "code_sha256": "63254e1b763c4d541ea98221fe240af7550724c34bc0e01a996ff1483621eca9",
+  "training_ids": [
+    "berlin",
+    "ober",
+    "snow240",
+    "kenwood",
+    "jalan"
+  ],
+  "model_status": "pilot only; score is not a calibrated probability"
+}

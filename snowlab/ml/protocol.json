@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "task": "Visible falling snow versus other visible conditions, clip-level only",
+  "split": "No original eight benchmark clips. Assign all clips within same creator/event/site group to one role before extracting any numerical features; independently inspect labels and exclude ambiguous or uncertain-rights clips. Model selection fixed; no tuning on held-out group labels or results.",
+  "minimum": "At least two distinct training groups per class, at least one held-out group per class; otherwise do not fit. This minimum is only a smoke pilot, not a product validation.",
+  "fit": "Class-balanced and group-balanced regularized logistic regression with four fixed temporal features: compact small-bright moving components, elongated moving components, total bright temporal activity, all motion fraction. Transform log1p(1000*x), training-only scaling with standard deviation floor .2, L2 .5. Sample at 5Hz from media PTS after one-second warmup, process all baseline frames.",
+  "eligibility":"At least four valid sampled pairs and at least 50% valid after camera/illumination gating; unknown withheld.",
+  "threshold": "Score <=.4 predicts no snow, >=.6 predicts snow, otherwise abstain; uncalibrated model score.",
+  "baseline": "Original v1 detector frozen SHA-1 git blob d4a2197d6d37f1ef215339cf6737c64d19096735; exact per-frame rule after 1 second, processing max edge 640, threshold .025 percent.",
+  "metrics":"Clip and creator/event/site group counts, balanced accuracy on classified clips, coverage, accuracy counting abstention as failure by class. No generalization or commercial deployment claim from tiny exploratory holdout.",
+  "licenses":"CC0 or CC BY only; attribution and exact transcoded bytes hashes, no raw media redistribution."
+}

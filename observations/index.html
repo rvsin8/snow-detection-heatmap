@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Snow Observatory — Archive Review</title>
+<link rel="stylesheet" href="panel.css"><script defer src="model.js"></script><script defer src="workbench.js"></script>
+</head>
+<body>
+<a class="skip" href="#observations">Skip to observations</a>
+<header class="station"><strong>S/O <span>Snow Observatory</span></strong><span>Archived computer vision outputs</span></header>
+<main>
+<section class="headline" aria-labelledby="title">
+<div><p class="eyebrow">FIELD NOTES <span>/</span> SOURCE REVIEW</p><h1 id="title">A gap isn’t<br>a clear sky.</h1><p class="deck">Explore the archived detector log. When the record goes quiet or a score clips, see exactly what the pipeline recorded—and what it didn’t.</p></div>
+<aside aria-label="Archive provenance"><h2 id="archive-name">Bundled archive</h2><p id="archive-range"></p><p>No retained video, camera location, or weather ground truth is included. Do not use this archive to judge travel safety.</p><a href="blizzard_metrics.csv" download>Download bundled CSV</a></aside>
+</section>
+<section id="observations" aria-labelledby="observations-title">
+<div class="signal-head"><h2 id="observations-title">The record</h2><div class="file-actions"><label class="file-control">Open a local CSV <input type="file" id="load-csv" accept=".csv,text/csv"></label><button type="button" id="restore">Restore archive</button></div></div>
+<p class="notice" id="notice" role="status"></p>
+<p class="thesis" id="gap-callout"></p>
+<dl class="tallies"><div><dt>Logged rows</dt><dd id="row-count"></dd></div><div><dt>Coverage breaks</dt><dd id="gap-count"></dd></div><div><dt>Outside 0–100</dt><dd id="bound-count"></dd></div><div><dt>Visibility at ceiling</dt><dd id="saturation-count"></dd></div></dl>
+<div class="readout">
+<section class="plot-area" aria-labelledby="chart-title">
+<div class="chart-head"><div><p class="eyebrow">TIMESTAMP TRACE / UTC</p><h3 id="chart-title">Coverage before conclusions</h3></div><button type="button" id="zoom" aria-pressed="false">Focus on selection</button></div>
+<svg id="chart" viewBox="0 0 800 300" aria-hidden="true"></svg>
+<p id="chart-summary"></p><p class="legend"><span><i class="sample snow"></i>Raw intensity</span><span><i class="sample vis"></i>Visibility proxy</span><span><i class="sample void"></i>No row inside break</span></p>
+<p class="plot-note">Select a point, choose a timestamp below, or step through rows. Segments never connect across breaks greater than 90 seconds.</p>
+</section>
+<aside class="report" aria-labelledby="report-title"><div class="report-head"><p class="eyebrow">SELECTED RECORD</p><h3 id="report-title">Observation</h3><p id="selected-utc"></p></div><div class="step"><button type="button" id="prev">← Previous row</button><button type="button" id="next">Next row →</button></div><dl id="details"></dl><p id="assessment" role="status"></p></aside>
+</div>
+</section>
+<section class="ledger" aria-labelledby="ledger-title">
+<div class="signal-head"><h2 id="ledger-title">Audit ledger</h2><label>Filter <select id="filter"><option value="notable">Breaks or out-of-bound</option><option value="all">Every observation</option><option value="outage">Coverage breaks</option><option value="bound">Outside 0–100</option><option value="saturated">Visibility at 100</option></select></label></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable observation table"><table><thead><tr><th scope="col">Timestamp (UTC)</th><th scope="col">Since previous row</th><th scope="col">Intensity (raw)</th><th scope="col">Visibility</th><th scope="col">Audit</th></tr></thead><tbody id="ledger-rows"></tbody></table></div>
+<p id="pagination-status" aria-live="polite"></p><div class="pager"><button type="button" id="older">Previous page</button><button type="button" id="newer">Next page</button></div>
+</section>
+<footer><a href="https://github.com/rvsin8/snow-detection-heatmap">Project source ↗</a><span>Archive analysis only. No telemetry sent.</span></footer>
+</main>
+<!-- BUNDLED_ARCHIVE -->
+<noscript>This workbench requires JavaScript to inspect or load the local CSV. The bundled CSV can be opened directly.</noscript>
+</body>
+</html>

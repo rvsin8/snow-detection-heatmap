@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "notes": "Secondary same-source, motor vehicle classification stress fixture, frozen before running either model on this clip. Do not pool into original weather scores. No external camera generalization; media not committed.",
+  "clips": [
+    {
+      "id": "intel-mixed",
+      "storm_id": "intel-overhead-car-fixture",
+      "split": "evaluation",
+      "path": "intel-mixed.mp4",
+      "sha256": "452b11b7e0efbd019f1d9570d0c790e90416ad4ad29eec6003872d08443140ef",
+      "kind": "real",
+      "condition": "clear",
+      "source_url": "https://github.com/intel-iot-devkit/sample-videos/blob/57978890822836f2b4743852f04f62fc511757e4/person-bicycle-car-detection.mp4",
+      "download_url": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/57978890822836f2b4743852f04f62fc511757e4/person-bicycle-car-detection.mp4",
+      "author": "Intel IoT DevKit sample videos",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "fixed_camera": true,
+      "line_y_fraction": 0.6,
+      "label_basis": "Separate exploratory same-source mixed road-user fixture, fixed overhead asphalt scene. Whole clip sampled at one-second intervals, exact frames at 0.083s around crossing. Ground truth includes motor vehicles only: vehicle bounding-box center passes horizontal y=0.60 of image. Pedestrian crosses y=.60 about 3.6s and bicycles elsewhere are not vehicle truth. Times approximate, one reviewer; no visibility or physical speed.",
+      "truth": {
+        "crossings": [
+          {
+            "time_s": 16.25,
+            "direction": "up"
+          },
+          {
+            "time_s": 45.94,
+            "direction": "up"
+          }
+        ]
+      }
+    }
+  ]
+}

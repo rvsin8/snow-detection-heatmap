@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "features": [
+    "moving_compact_bright_fraction",
+    "moving_elongated_bright_fraction",
+    "temporal_bright_activity_fraction",
+    "motion_fraction"
+  ],
+  "mean": [
+    1.8638551819812523,
+    0.34442045913870983,
+    1.9473103111308194,
+    3.0873561744259512
+  ],
+  "scale": [
+    1.1898332336013908,
+    0.2423367561303864,
+    1.1925102147148428,
+    1.228865370021434
+  ],
+  "weights": [
+    0.372703706613612,
+    0.30394519836905765,
+    0.3744335009116406,
+    0.21068691413979435
+  ],
+  "intercept": -0.008149997077868383,
+  "iterations": 5,
+  "l2": 0.5,
+  "training_ids": [
+    "berlin",
+    "ober",
+    "snow240",
+    "kenwood",
+    "jalan",
+    "extra47136161",
+    "rivnerain"
+  ],
+  "training_catalog_sha256": "efec44ce8a8b6fe14ba528799a696b7cae22542802825cd62acd9d05394baf79",
+  "protocol_sha256": "56ff990c8646703cccf24e17d3e17bb76d7dad4968369de9b6c6642853a0c6cd",
+  "code_sha256": "63254e1b763c4d541ea98221fe240af7550724c34bc0e01a996ff1483621eca9",
+  "status": "experimental refit; not deployment validated"
+}

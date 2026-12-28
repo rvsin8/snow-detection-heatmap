@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "design": "External corpus v2; group-disjoint evaluation, pre-fit frozen. Prior seven used clips become development; former excluded/unlabelled clips remain excluded unless independently reviewed in a later study. None of the earlier eight-clip benchmark used.",
+  "target": "Visible falling snow (not ground cover, mixed sleet, fog or blowing powder alone).",
+  "architecture": "Unmodified v1 pilot model.py; four predetermined temporal features, class- and creator-group-balanced logistic regression, same L2 0.5, training-only standardization, same 0.4/0.6 abstention thresholds and camera/illumination gates; no architecture/threshold tuning.",
+  "baselines": "Original v1 spotlight detector and exact frozen learned pilot SHA256 7949a9a36f8ab39a3424dd107b3a5f5ddc636929b478950c32f3363acaac43f5.",
+  "minimum_gate": "At least 3 independent training and 3 fresh external evaluation groups per class. Evaluation must include a road-camera or road-facing positive and negatives: visible rain, night road/traffic, and snow-covered ground with no visible falling snow. Require at least one fixed camera or fixed-position positive/negative in evaluation. Reject same creator, camera, event, original file or exact byte hash crossing splits. No fit or external score if gate fails. Group where creator or event could overlap rather than treating shots as independent.",
+  "labels": "At least one explicit visual clip review plus provenance; independent double review required for production, not claimed here. Unknown or disputed labels excluded. Time-lapse/stills, uncontrolled synthetic or unclear license excluded. Use real-time footage only. Video bytes local and not redistributed.",
+  "metrics": "Report class-wise group macro accuracy counting abstentions as errors, per-class coverage, group/clip counts (frames are never independent observations), clip-level false alarm/miss/abstain and Wilson descriptive intervals on group all-clips-correct binary outcomes. Group macro is defined as mean per-group fraction correct; no generalization guarantees from convenience group sampling."
+}
