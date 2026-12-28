@@ -12,6 +12,8 @@
 
 **New: [Snow Observatory](observations/README.md)** is an offline review of the saved log, not a live weather forecast. It charts actual timestamps and exposes missing intervals and readings outside the current detector’s expected range.
 
+The original standalone [Snow Observatory review](https://github.com/rvsin8/snow-detection-heatmap/tree/ux/snow-observations-dec21) (review commit `a5daf5aa`) remains available for comparison; neither review independently validates weather measurements.
+
 [![Timeline graphic showing the archived log's coverage and largest gap](observations/coverage.svg)](observations/README.md)
 
 ## Original camera prototype
