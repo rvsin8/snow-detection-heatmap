@@ -1,23 +1,34 @@
 # Snow Detection Heatmap
 
-**Live local camera pilot:** [Snowfield Live Desk](liveops/README.md) supports explicit file/device/RTSP configuration, continuous ingestion, stale/unknown state, reconnect, operator review, and export. Local prerecorded-file and controller integration tests passed; camera hardware, graphical browser, RTSP, customers, and measured weather reliability remain unverified. A synthetic demo must be selected explicitly.
+OpenCV experiments for reviewing winter street-camera footage: image activity, visibility proxies, vehicle motion and gaps in recorded observations. The local review tools do not measure snowfall rate or certify road safety.
 
-**External ML test:** [independent footage, negative result](snowlab/ml_external/README.md). On ten fresh clips, both learned candidates scored 0% group-balanced accuracy counting abstentions as errors, compared with 43.33% for the original baseline. The learned classifier is not used by the live desk.
+![Coverage diagram of 91 archived detector records, highlighting the largest time gap](observations/coverage.svg)
 
-**New pilot: [Snowfield Operations](product/README.md)** — an offline camera-evidence review desk for snow-removal contractors and property managers. Import recorded reports, inspect gaps, verify source video bytes, add timestamped review notes, and export an incident packet. The motion signal is not a validated snow classifier; the pilot needs independent validation and customer testing before operational use.
+*Generated from the archived CSV; not a live weather report.*
 
-**Trained ML pilot:** [real-video model and reproducibility audit](snowlab/ml/README.md). Five licensed training clips, two separate evaluation clips; both the original detector and the trained pilot score 50% balanced accuracy when abstention counts as error. The pilot withholds the moving-camera rain footage rather than labeling it snow. No validated improvement or operational deployment. The product desk does not use or present this pilot as a production model.
+## Run locally
 
-**Research review — Snowfield:** [offline benchmark and evidence replay](snowlab/README.md) · [recorded diagnostic results](benchmarks/README.md). The frozen candidate did not improve snow classification on the three labeled evaluation clips; vehicle tracking improved some event matches but remains unvalidated as a vehicle classifier. The live webcam detector remains unchanged.
+Python 3.11+ for the headless research and ingestion tools; Node 18+ for the offline log viewer.
 
-**New: [Snow Observatory](observations/README.md)** is an offline review of the saved log, not a live weather forecast. It charts actual timestamps and exposes missing intervals and readings outside the current detector’s expected range.
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lab.txt
 
-The original standalone [Snow Observatory review](https://github.com/rvsin8/snow-detection-heatmap/tree/ux/snow-observations-dec21) (review commit `a5daf5aa`) remains available for comparison; neither review independently validates weather measurements.
+# Explicit synthetic recorded-video demo (no camera access):
+python -m liveops.demo --port 8765
+# Open http://127.0.0.1:8765/; Ctrl-C stops the service.
+```
 
-[![Timeline graphic showing the archived log's coverage and largest gap](observations/coverage.svg)](observations/README.md)
+- [Live Desk](liveops/README.md): explicit local file/device/RTSP configuration, stale/unknown measurements, reconnect, review and unsigned export. No automatic dispatch.
+- [Snow Observatory](observations/README.md): inspect the 91-record log, time gaps and invalid-range values. Build with `node observations/build.mjs`.
+- [Operations review desk](product/README.md): import offline evidence reports and export a local incident packet. Build with `python product/build_desk.py /tmp/snowfield-ops.html`.
+- [Original webcam prototype](main.py): separate GUI entry point. It opens camera 0 when invoked; use only with authorization. In a separate environment, install the GUI OpenCV wheel (`opencv-python==4.12.0.88`, `numpy==2.2.4`), not both GUI and headless wheels. The archived CSV's origin is unverified; the old logger is not connected to this entry point.
 
-## Original camera prototype
+## Research result and limits
 
-Snow Detection Heatmap is a computer vision pipeline that analyzes street/traffic video to quantify winter storm conditions over time during our blizzard. It processes each frame to estimate snowfall intensity and visibility, tracks motion/traffic activity, and aggregates signals into a time-based “heatmap” showing when conditions worsen or improve. Its webcam entry point draws an experimental HUD. The included log does not verify weather conditions or support decisions about road safety.
+The [external held-out ML test](snowlab/ml_external/README.md) used ten fresh clips. Both learned models scored **0%** group-balanced accuracy with abstentions counted as errors; the original motion baseline scored **43.33%**. Neither is a validated weather classifier. The failed learned models are not used in the live desk. The [first ML pilot](snowlab/ml/README.md) and [weather/vehicle benchmarks](benchmarks/README.md) preserve earlier results, provenance and limitations.
 
-Tech stack: Python, OpenCV (video I/O + frame processing + overlays), NumPy (array math/metrics), Matplotlib (heatmap/plots), Pandas (time aggregation/logs), FFmpeg via OpenCV codec support (MP4 export).
+Run offline checks with `python -m unittest discover -s tests -v`, `python -m unittest liveops.test_live liveops.test_supervisor -v`, and `node --test observations/*.test.cjs product/*.test.cjs snowlab/replay.test.cjs`. [Research replay and protocols](snowlab/README.md).
+
+Camera hardware, RTSP, graphical browser behavior, customers and independently measured weather reliability remain unverified.
